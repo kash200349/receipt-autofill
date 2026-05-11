@@ -1,0 +1,373 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f0f0f7;
+  color: #1a1a2e;
+  min-height: 100vh;
+  padding-bottom: 3rem;
+}
+
+.app {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+  background: #5e35b1;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  font-size: 1.8rem;
+  color: #fff;
+}
+
+.header h1 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  letter-spacing: -0.5px;
+}
+
+.header p {
+  color: #777;
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #ede7f6;
+  color: #4527a0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-top: 0.6rem;
+}
+
+/* ── Upload Zone ── */
+.upload-zone {
+  border: 2px dashed #c5cae9;
+  border-radius: 20px;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.upload-zone:hover,
+.upload-zone.drag {
+  border-color: #5e35b1;
+  background: #f5f0ff;
+}
+
+.upload-zone input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.upload-icon {
+  font-size: 3rem;
+  color: #b39ddb;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.up-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #5e35b1;
+}
+
+.up-sub {
+  font-size: 0.82rem;
+  color: #999;
+  margin-top: 0.4rem;
+}
+
+/* ── Preview ── */
+#preview-section {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.preview-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 1.2rem;
+}
+
+.preview-wrap img {
+  max-height: 240px;
+  max-width: 100%;
+  border-radius: 14px;
+  border: 2px solid #e8eaf6;
+  display: block;
+  box-shadow: 0 4px 20px rgba(94,53,177,0.1);
+}
+
+.remove-btn {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #e53935;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* ── Model Selector ── */
+.model-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1.5px solid #e8eaf6;
+  border-radius: 12px;
+  padding: 0.6rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.model-row label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #5e35b1;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.model-row select {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 0.85rem;
+  color: #1a1a2e;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* ── Scan Button ── */
+.scan-btn {
+  width: 100%;
+  padding: 0.9rem;
+  background: #5e35b1;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s, transform 0.1s;
+  letter-spacing: 0.2px;
+}
+
+.scan-btn:hover { background: #4527a0; }
+.scan-btn:active { transform: scale(0.98); }
+.scan-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255,255,255,0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Status Bar ── */
+.status-bar {
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  font-size: 0.85rem;
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.status-bar.info    { background: #ede7f6; color: #4527a0; }
+.status-bar.error   { background: #fce4ec; color: #b71c1c; }
+.status-bar.success { background: #e8f5e9; color: #1b5e20; }
+
+/* ── Form Card ── */
+.form-card {
+  background: #fff;
+  border-radius: 20px;
+  border: 1.5px solid #e8eaf6;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.form-card h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #4527a0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 0.25rem;
+}
+
+.form-hint {
+  font-size: 0.8rem;
+  color: #999;
+  margin-bottom: 1.2rem;
+}
+
+.field-group {
+  margin-bottom: 1rem;
+}
+
+.field-group label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.35rem;
+}
+
+.field-group input {
+  width: 100%;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.95rem;
+  color: #1a1a2e;
+  background: #fafafa;
+  transition: border-color 0.2s, background 0.2s;
+  outline: none;
+}
+
+.field-group input:focus {
+  border-color: #5e35b1;
+  background: #fff;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* ── Submit Button ── */
+.submit-btn {
+  width: 100%;
+  padding: 0.9rem;
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.submit-btn:hover  { background: #1b5e20; }
+.submit-btn:active { transform: scale(0.98); }
+
+/* ── Success Card ── */
+.success-card {
+  background: #fff;
+  border: 1.5px solid #a5d6a7;
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  margin-bottom: 1.2rem;
+}
+
+.success-icon {
+  font-size: 3rem;
+  color: #2e7d32;
+  margin-bottom: 0.75rem;
+}
+
+.success-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1b5e20;
+  margin-bottom: 0.3rem;
+}
+
+.success-card p {
+  font-size: 0.85rem;
+  color: #4caf50;
+  margin-bottom: 1rem;
+}
+
+.success-card pre {
+  background: #f1f8e9;
+  border: 1px solid #c8e6c9;
+  border-radius: 10px;
+  padding: 1rem;
+  font-size: 0.82rem;
+  color: #2e7d32;
+  text-align: left;
+  overflow-x: auto;
+  line-height: 1.7;
+}
+
+/* ── Reset Button ── */
+.reset-btn {
+  background: #fff;
+  border: 1.5px solid #c5cae9;
+  color: #5e35b1;
+  border-radius: 12px;
+  padding: 0.65rem 1.5rem;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto;
+  transition: background 0.2s;
+}
+
+.reset-btn:hover { background: #f3f0ff; }

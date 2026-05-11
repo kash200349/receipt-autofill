@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Receipt Auto-Fill</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="logo"><i class="ti ti-receipt"></i></div>
+    <h1>Receipt Auto-Fill</h1>
+    <p>Upload a receipt — AI extracts the details instantly</p>
+    <span class="badge"><i class="ti ti-sparkles"></i> Powered by OpenRouter AI</span>
+  </div>
+
+  <!-- Upload Zone -->
+  <div id="upload-area">
+    <div class="upload-zone" id="drop-zone">
+      <input type="file" accept="image/*" id="file-input" onchange="handleFile(event)" />
+      <i class="ti ti-cloud-upload upload-icon"></i>
+      <div class="up-title">Drop your receipt here</div>
+      <div class="up-sub">or click to browse &middot; JPG, PNG, WEBP &middot; Max 5MB</div>
+    </div>
+  </div>
+
+  <!-- Preview -->
+  <div id="preview-section" style="display:none">
+    <div class="preview-wrap">
+      <img id="preview-img" src="" alt="Receipt preview" />
+      <button class="remove-btn" onclick="resetAll()" title="Remove">
+        <i class="ti ti-x"></i>
+      </button>
+    </div>
+    <div class="model-row">
+      <label for="model-select"><i class="ti ti-cpu"></i> Model</label>
+      <select id="model-select">
+        <option value="openrouter/auto">Auto - Best Free Model ⭐ (Recommended)</option>
+        <option value="meta-llama/llama-3.2-11b-vision-instruct:free">Llama 3.2 11B Vision (free)</option>
+        <option value="google/gemma-3-27b-it:free">Gemma 3 27B Vision (free)</option>
+        <option value="google/gemma-3-12b-it:free">Gemma 3 12B Vision (free)</option>
+        <option value="moonshotai/kimi-vl-a3b-thinking:free">Kimi VL Thinking (free)</option>
+      </select>
+    </div>
+    <button class="scan-btn" id="scan-btn" onclick="scanReceipt()">
+      <i class="ti ti-scan"></i> Extract with AI
+    </button>
+  </div>
+
+  <!-- Status -->
+  <div id="status-msg" style="display:none"></div>
+
+  <!-- Form -->
+  <div id="form-section" style="display:none">
+    <div class="form-card">
+      <h2><i class="ti ti-forms"></i> Extracted Details</h2>
+      <p class="form-hint">Review and edit before submitting</p>
+      <div class="field-group">
+        <label><i class="ti ti-building-store"></i> Merchant Name</label>
+        <input type="text" id="f-merchant" placeholder="e.g. McDonald's" />
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label><i class="ti ti-calendar"></i> Date</label>
+          <input type="text" id="f-date" placeholder="e.g. 2024-05-10" />
+        </div>
+        <div class="field-group">
+          <label><i class="ti ti-currency-dollar"></i> Currency</label>
+          <input type="text" id="f-currency" placeholder="e.g. MYR" />
+        </div>
+      </div>
+      <div class="field-group">
+        <label><i class="ti ti-cash"></i> Total Amount</label>
+        <input type="text" id="f-total" placeholder="e.g. 42.50" />
+      </div>
+    </div>
+    <button class="submit-btn" onclick="submitForm()">
+      <i class="ti ti-circle-check"></i> Submit Expense Report
+    </button>
+  </div>
+
+  <!-- Success -->
+  <div id="success-section" style="display:none">
+    <div class="success-card">
+      <div class="success-icon"><i class="ti ti-circle-check"></i></div>
+      <h3>Submitted Successfully!</h3>
+      <p>Your expense has been logged.</p>
+      <pre id="submitted-data"></pre>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">
+      <i class="ti ti-refresh"></i> Scan Another Receipt
+    </button>
+  </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
